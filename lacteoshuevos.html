@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lácteos y Huevos</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body class="fondo-lacteos">
+  <header>
+    <h1>Tienda Natural - Lácteos y Huevos</h1>
+    <nav>
+      <a href="index.html">Inicio</a> |
+      <a href="frutas.html">Frutas</a> |
+      <a href="verduras.html">Verduras</a> |
+      <a href="lacteoshuevos.html">Lácteos y Huevos</a> |
+      <a href="granoscereales.html">Granos y Cereales</a>
+    </nav>
+  </header>
+
+  <section class="productos">
+    <div class="producto">
+      <img src="quesos.jpg" alt="Queso">
+      <h3>Queso fresco</h3>
+      <p>Queso ideal para acompañar tus comidas.</p>
+      <p>$18.000 COP/kg</p>
+      <input type="number" min="0.1" step="0.1" placeholder="Cantidad (kg)">
+      <button onclick="agregarAlCarrito('Queso', 18000)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="huevos.jpg" alt="Huevos">
+      <h3>Huevos campesinos</h3>
+      <p>Fuente natural de proteína ideal para toda la familia.</p>
+      <p>$600 COP/unidad</p>
+      <input type="number" min="1" step="1" placeholder="Cantidad (unidades)">
+      <button onclick="agregarAlCarrito('Huevos', 600)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="yogur.jpg" alt="Yogur natural">
+      <h3>Yogur natural</h3>
+      <p>Favorece la digestión y fortalece el sistema digestivo.</p>
+      <p>$8.000 COP/litro</p>
+      <input type="number" min="0.5" step="0.5" placeholder="Cantidad (L)">
+      <button onclick="agregarAlCarrito('Yogur natural', 8000)">Agregar al carrito</button>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito de Compras</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Carrito de Compras</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="frutas.html">Frutas</a>
+      <a href="verduras.html">Verduras</a>
+      <a href="lacteoshuevos.html">Lácteos y Huevos</a>
+      <a href="granoscereales.html">Granos y Cereales</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 🛒 Carrito -->
+    <section id="carrito" class="carrito">
+      <h3>Tu Carrito de Compras</h3>
+      <div id="lista-carrito"></div>
+      <p id="total-carrito"><strong>Total:</strong> $0 COP</p>
+    </section>
+
+    <!-- 🧍 Datos del comprador -->
+    <section id="finalizar-compra">
+      <h2>Finalizar Compra</h2>
+      <form id="formulario-compra">
+        <label for="nombre">Nombre completo:</label>
+        <input type="text" id="nombre" required />
+
+        <label for="direccion">Dirección:</label>
+        <input type="text" id="direccion" required />
+
+        <label for="metodo">Método de pago:</label>
+        <select id="metodo" required>
+          <option value="">Seleccionar</option>
+          <option value="efectivo">Efectivo (contra entrega)</option>
+          <option value="tarjeta">Tarjeta</option>
+          <option value="transferencia">Transferencia</option>
+        </select>
+
+        <button type="submit">Finalizar Compra</button>
+      </form>
+    </section>
+
+    <!-- 🧾 Factura (inicialmente oculta) -->
+    <section id="factura" class="factura" style="display: none;"></section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const lista = document.getElementById("lista-carrito");
+      const totalTexto = document.getElementById("total-carrito");
+      const facturaDiv = document.getElementById("factura");
+      const form = document.getElementById("formulario-compra");
+      const carritoSection = document.getElementById("carrito");
+      const finalizarSection = document.getElementById("finalizar-compra");
+    
+      // 👇 Aseguramos que el carrito se lea correctamente
+      let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    
+      function mostrarCarrito() {
+        lista.innerHTML = "";
+        let total = 0;
+    
+        if (carrito.length === 0) {
+          lista.innerHTML = "<p>Tu carrito está vacío.</p>";
+          totalTexto.innerHTML = "<strong>Total:</strong> $0 COP";
+          return;
+        }
+    
+        carrito.forEach((item, i) => {
+          const p = document.createElement("p");
+          p.innerHTML = `
+            ${i + 1}. ${item.nombre} — ${item.cantidad} kg — $${item.total.toLocaleString()} COP
+            <button class="eliminar" data-index="${i}">❌</button>
+          `;
+          lista.appendChild(p);
+          total += item.total;
+        });
+    
+        totalTexto.innerHTML = `<strong>Total:</strong> $${total.toLocaleString()} COP`;
+    
+        // permitir eliminar productos
+        document.querySelectorAll(".eliminar").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const index = e.target.dataset.index;
+            carrito.splice(index, 1);
+            localStorage.setItem("carrito", JSON.stringify(carrito));
+            mostrarCarrito();
+          });
+        });
+      }
+    
+      // ⚡ Mostrar carrito apenas carga
+      mostrarCarrito();
+    
+      // 🧾 Generar factura al enviar formulario
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+    
+        const nombre = document.getElementById("nombre").value.trim();
+        const direccion = document.getElementById("direccion").value.trim();
+        const metodo = document.getElementById("metodo").value;
+    
+        if (!nombre || !direccion || !metodo) {
+          alert("Por favor completa todos los campos.");
+          return;
+        }
+    
+        if (carrito.length === 0) {
+          alert("Tu carrito está vacío.");
+          return;
+        }
+    
+        let total = carrito.reduce((sum, item) => sum + item.total, 0);
+    
+        let productosHTML = carrito.map(
+          (item, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${item.nombre}</td>
+              <td>${item.cantidad} kg</td>
+              <td>$${item.total.toLocaleString()} COP</td>
+            </tr>`
+        ).join("");
+    
+        const tiempoEntrega = metodo === "efectivo" ? "30 minutos" : "15 minutos";
+    
+        facturaDiv.innerHTML = `
+          <h2>Factura de Compra</h2>
+          <p><strong>Cliente:</strong> ${nombre}</p>
+          <p><strong>Dirección:</strong> ${direccion}</p>
+          <p><strong>Método de pago:</strong> ${metodo}</p>
+          <p><strong>Tiempo estimado de entrega:</strong> ${tiempoEntrega}</p>
+    
+          <table border="1" cellpadding="5">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>${productosHTML}</tbody>
+          </table>
+    
+          <h3>Total a pagar: $${total.toLocaleString()} COP</h3>
+          <br>
+          <button onclick="window.location.href='index.html'">Volver al inicio</button>
+        `;
+    
+        carritoSection.style.display = "none";
+        finalizarSection.style.display = "none";
+        facturaDiv.style.display = "block";
+    
+        // limpiar carrito al finalizar
+        localStorage.removeItem("carrito");
+        carrito = [];
+      });
+    });
+    </script>    
+</body>
+</html>

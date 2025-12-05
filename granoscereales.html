@@ -1,0 +1,102 @@
+granoscereales.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Granos y Cereales - Tienda Natural</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body class="fondo-granos">
+  <header>
+    <h1>Granos y Cereales Naturales</h1>
+    <p class="descripcion-seccion">
+      Alimentos ricos en fibra, energía natural y sabor campesino — directo del campo a tu mesa.
+    </p>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="frutas.html">Frutas</a>
+      <a href="verduras.html">Verduras</a>
+      <a href="lacteoshuevos.html">Lácteos y Huevos</a>
+      <a href="granoscereales.html">Granos y Cereales</a>
+      <a href="carrito.html">Carrito</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="productos">
+      <!-- Arroz -->
+      <div class="producto">
+        <img src="arroz.jfif" alt="Arroz">
+        <h3>Arroz Natural</h3>
+        <p>Grano blanco de alta calidad, ideal para acompañar tus comidas.</p>
+        <p>Precio: $4.500 COP/kg</p>
+        <input type="number" min="0.5" step="0.5" placeholder="Cantidad (kg)">
+        <button onclick="agregarAlCarrito('Arroz', 4500)">Agregar al carrito</button>
+      </div>
+
+      <!-- Maíz (archivo maiz.jfif) -->
+      <div class="producto">
+        <img src="maiz.jfif" alt="Maíz">
+        <h3>Maíz Amarillo</h3>
+        <p>Perfecto para arepas, sopas o preparaciones tradicionales.</p>
+        <p>Precio: $3.800 COP/kg</p>
+        <input type="number" min="0.5" step="0.5" placeholder="Cantidad (kg)">
+        <button onclick="agregarAlCarrito('Maiz', 3800)">Agregar al carrito</button>
+      </div>
+
+      <!-- Avena -->
+      <div class="producto">
+        <img src="avena.jpg" alt="Avena">
+        <h3>Avena en Hojuelas</h3>
+        <p>Fuente de energía saludable, perfecta para desayunos.</p>
+        <p>Precio: $5.200 COP/kg</p>
+        <input type="number" min="0.25" step="0.25" placeholder="Cantidad (kg)">
+        <button onclick="agregarAlCarrito('Avena', 5200)">Agregar al carrito</button>
+      </div>
+
+      <!-- Frijol -->
+      <div class="producto">
+        <img src="frijol.jfif" alt="Frijol">
+        <h3>Frijol Rojo</h3>
+        <p>Rico en proteínas y sabor, ideal para platos caseros.</p>
+        <p>Precio: $6.000 COP/kg</p>
+        <input type="number" min="0.5" step="0.5" placeholder="Cantidad (kg)">
+        <button onclick="agregarAlCarrito('Frijol', 6000)">Agregar al carrito</button>
+      </div>
+
+      <!-- Lentejas (archivo lentejas.jfif) -->
+      <div class="producto">
+        <img src="lentejas.jfif" alt="Lentejas">
+        <h3>Lenteja Natural</h3>
+        <p>Alimento esencial, alto en hierro y proteínas.</p>
+        <p>Precio: $5.000 COP/kg</p>
+        <input type="number" min="0.25" step="0.25" placeholder="Cantidad (kg)">
+        <button onclick="agregarAlCarrito('Lentejas', 5000)">Agregar al carrito</button>
+      </div>
+
+      <!-- Garbanzo (archivo garbanzo.jfif) -->
+      <div class="producto">
+        <img src="garbanzo.jfif" alt="Garbanzo">
+        <h3>Garbanzo Seco</h3>
+        <p>Excelente fuente de fibra, ideal para ensaladas y guisos.</p>
+        <p>Precio: $5.800 COP/kg</p>
+        <input type="number" min="0.25" step="0.25" placeholder="Cantidad (kg)">
+        <button onclick="agregarAlCarrito('Garbanzo', 5800)">Agregar al carrito</button>
+      </div>
+    </section>
+
+    <section id="carrito" class="carrito-container">
+      <h2>Carrito de Compras</h2>
+      <ul id="lista-carrito"></ul>
+      <p><strong>Total:</strong> $<span id="total">0</span></p>
+      <button onclick="finalizarCompra()">Finalizar Compra</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Tienda Natural — Granos y Cereales.</p>
+  </footer>
+</body>
+</html>

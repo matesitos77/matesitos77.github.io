@@ -1,0 +1,81 @@
+frutas.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Frutas Frescas</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>🍎 Frutas Frescas</h1>
+    <nav>
+      <a href="index.html">Inicio</a> |
+      <a href="verduras.html">Verduras</a> |
+      <a href="carrito.html">Ver Carrito</a>
+    </nav>
+  </header>
+
+  <section class="productos">
+    <div class="producto">
+      <img src="banano.jfif" alt="Banano" />
+      <h3>Banano</h3>
+      <p>Fuente natural de energía, perfecto para el día a día.</p>
+      <p>Precio: $1.500 COP/kg</p>
+      <input type="number" min="1" placeholder="Cantidad (kg)" />
+      <button onclick="agregarAlCarrito('Banano', 1500)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="fresa.jfif" alt="Fresa" />
+      <h3>Fresa</h3>
+      <p>Rica en fibra y antioxidantes, ideal para una alimentación saludable.</p>
+      <p>Precio: $16.000 COP/kg</p>
+      <input type="number" min="1" placeholder="Cantidad (kg)" />
+      <button onclick="agregarAlCarrito('Fresa', 16000)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="mango.jfif" alt="Mango" />
+      <h3>Mango</h3>
+      <p>Dulce y jugoso, ideal para jugos, postres y ensaladas.</p>
+      <p>Precio: $4.000 COP/kg</p>
+      <input type="number" min="1" placeholder="Cantidad (kg)" />
+      <button onclick="agregarAlCarrito('Mango', 4000)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="manzana.jfif" alt="Manzana" />
+      <h3>Manzana</h3>
+      <p>Crujiente y saludable, ideal para comer sola o en postres.</p>
+      <p>Precio: $9.000 COP/kg</p>
+      <input type="number" min="1" placeholder="Cantidad (kg)" />
+      <button onclick="agregarAlCarrito('Manzana', 9000)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="naranja.jfif" alt="Naranja" />
+      <h3>Naranja</h3>
+      <p>Rica en vitamina C, perfecta para jugos naturales.</p>
+      <p>Precio: $3.600 COP/kg</p>
+      <input type="number" min="1" placeholder="Cantidad (kg)" />
+      <button onclick="agregarAlCarrito('Naranja', 3600)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="pina.jfif" alt="Piña" />
+      <h3>Piña</h3>
+      <p>Refrescante y tropical, excelente para bebidas y platos dulces.</p>
+      <p>Precio: $2.500 COP/kg</p>
+      <input type="number" min="1" placeholder="Cantidad (kg)" />
+      <button onclick="agregarAlCarrito('Piña', 2500)">Agregar al carrito</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Mi Tienda Saludable — Frutas frescas y naturales directo del campo.</p>
+  </footer>
+</body>
+</html>

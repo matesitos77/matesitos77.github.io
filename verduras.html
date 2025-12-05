@@ -1,0 +1,81 @@
+verduras.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verduras Frescas</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>🥦 Verduras Frescas</h1>
+    <nav>
+      <a href="index.html">Inicio</a> |
+      <a href="frutas.html">Frutas</a> |
+      <a href="carrito.html">Ver Carrito</a>
+    </nav>
+  </header>
+
+  <section class="productos">
+    <div class="producto">
+      <img src="cebolla.jfif" alt="Cebolla" />
+      <h3>Cebolla</h3>
+      <p>Aporta sabor natural y beneficios saludables a tus comidas.</p>
+      <p>Precio: $1.500 COP/kg</p>
+      <input type="number" min="1" placeholder="Cantidad (kg)" />
+      <button onclick="agregarAlCarrito('Cebolla', 1500)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="espinaca.jfif" alt="Espinaca" />
+      <h3>Espinaca</h3>
+      <p>Rica en hierro y vitaminas, ideal para una dieta equilibrada.</p>
+      <p>Precio: $2.000 COP/kg</p>
+      <input type="number" min="1" placeholder="Cantidad (kg)" />
+      <button onclick="agregarAlCarrito('Espinaca', 2000)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="lechuga.jfif" alt="Lechuga" />
+      <h3>Lechuga</h3>
+      <p>Fresca y crujiente, perfecta para ensaladas saludables.</p>
+      <p>Precio: $2.000 COP/kg</p>
+      <input type="number" min="1" placeholder="Cantidad (kg)" />
+      <button onclick="agregarAlCarrito('Lechuga', 2000)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="papa.jfif" alt="Papa" />
+      <h3>Papa</h3>
+      <p>Versátil, nutritiva y base de muchas comidas.</p>
+      <p>Precio: $1.700 COP/kg</p>
+      <input type="number" min="1" placeholder="Cantidad (kg)" />
+      <button onclick="agregarAlCarrito('Papa', 1700)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="tomate.jfif" alt="Tomate" />
+      <h3>Tomate</h3>
+      <p>Fresco y jugoso, ideal para ensaladas y guisos.</p>
+      <p>Precio: $4.100 COP/kg</p>
+      <input type="number" min="1" placeholder="Cantidad (kg)" />
+      <button onclick="agregarAlCarrito('Tomate', 4100)">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="zanahoria.jfif" alt="Zanahoria" />
+      <h3>Zanahoria</h3>
+      <p>Buena para la vista y rica en nutrientes esenciales.</p>
+      <p>Precio: $1.100 COP/kg</p>
+      <input type="number" min="1" placeholder="Cantidad (kg)" />
+      <button onclick="agregarAlCarrito('Zanahoria', 1100)">Agregar al carrito</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Mi Tienda Saludable — Verduras frescas y naturales para tu bienestar.</p>
+  </footer>
+</body>
+</html>
